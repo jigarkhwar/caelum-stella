@@ -1,5 +1,7 @@
 package br.com.caelum.stella.validation.ie;
 
+import org.junit.Test;
+
 import br.com.caelum.stella.MessageProducer;
 import br.com.caelum.stella.validation.Validator;
 
@@ -21,6 +23,14 @@ public class IEPernambucoAntigaValidatorTest extends IEValidatorTest {
 	@Override
 	protected Validator<String> getValidator(MessageProducer messageProducer, boolean isFormatted) {
 		return new IEPernambucoAntigaValidator(messageProducer, isFormatted);
+	}
+
+	@Test
+	public void ieAleatoriaGeradaEhSempreValida() {
+		Validator<String> validator = getValidator(new br.com.caelum.stella.SimpleMessageProducer(), false);
+		for (int i = 0; i < 20000; i++) {
+			validator.assertValid(validator.generateRandomValid());
+		}
 	}
 
 }

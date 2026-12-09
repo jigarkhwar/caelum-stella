@@ -1,5 +1,6 @@
 package br.com.caelum.stella.validation.ie;
 
+import java.util.Random;
 import java.util.regex.Pattern;
 
 import br.com.caelum.stella.DigitoGenerator;
@@ -61,7 +62,9 @@ class IEPernambucoAntigaValidator extends AbstractIEValidator {
 
 	@Override
 	public String generateRandomValid() {
-		final String ieSemDigito = "18" + new DigitoGenerator().generate(11);
+		// o padrao exige [1-9] na posicao logo apos o "18"
+		final int primeiroDigito = 1 + new Random().nextInt(9);
+		final String ieSemDigito = "18" + primeiroDigito + new DigitoGenerator().generate(10);
 		final String ieComDigito = ieSemDigito + calculaDigito(ieSemDigito);
 		if (isFormatted) {
 			return format(ieComDigito, "##.#.###.#######-#");
